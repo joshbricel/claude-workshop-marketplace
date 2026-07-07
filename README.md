@@ -72,3 +72,7 @@ Open `plugins/starter/skills/standup-summary/SKILL.md` alongside this section. I
 ## Writing your own
 
 Say "write a new skill for the team repo" and the `skill-authoring` meta-skill walks Claude through the conventions. Read `CLAUDE.md` for the naming, budget, and versioning rules it enforces.
+
+## Canary
+
+This line exists to exercise the PR gates during cohort setup. Safe to remove.
