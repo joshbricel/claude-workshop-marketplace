@@ -1,0 +1,10 @@
+date,person,yesterday,today,blockers
+2026-07-01,Duncan,reviewed sietch harvester logs,tune telemetry thresholds,spice-quota API access
+2026-07-01,Chani,mapped worm migration routes,brief Stilgar on routes,
+2026-07-01,Gurney,patched ornithopter sensor feed,close ingestion backlog,
+2026-07-02,Duncan,tuned telemetry thresholds,ship harvester dashboard,spice-quota API access
+2026-07-02,Chani,briefed Stilgar on routes,cross-check dune-shift model,waiting on weather station sync
+2026-07-02,Gurney,closed ingestion backlog,audit sandworm proximity alerts,
+2026-07-03,Duncan,shipped harvester dashboard,onboard Stilgar to dashboard,
+2026-07-03,Chani,cross-checked dune-shift model,publish migration route report,
+2026-07-03,Gurney,audited proximity alerts,pair with Duncan on alert tuning,waiting on weather station sync

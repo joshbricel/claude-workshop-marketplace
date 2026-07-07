@@ -1,0 +1,40 @@
+name: skill-ci
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  size-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Enforce context budgets
+        run: python3 scripts/lint_sizes.py --root .
+
+  llm-review:
+    needs: size-lint
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Claude review against the team checklist
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Built-in token so the action skips its GitHub App exchange.
+          # Without this line the job 401s ("Claude Code is not installed on
+          # this repository") unless the Claude GitHub App is installed and
+          # the job grants id-token: write.
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: >
+            Review this pull request using the checklist in
+            plugins/meta/skills/review-checklist/SKILL.md.
+            Post your findings as a comment on the PR. Approve-quality
+            output is a short list of concrete issues or the single
+            word LGTM.
+          claude_args: >-
+            --allowed-tools "Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*)"

@@ -1,0 +1,5 @@
+{
+  "name": "starter",
+  "description": "One working example skill (standup-summary) demonstrating every convention in this repo: TRIGGER/SKIP description, thin numbered body, script-first design.",
+  "version": "1.0.0"
+}

@@ -1,0 +1,22 @@
+{
+  "name": "team-skills",
+  "metadata": {
+    "description": "Workshop team skills marketplace. Cohort clone: rename per team.",
+    "version": "1.1.0"
+  },
+  "owner": { "name": "Spicy Data, LLC", "email": "hello@spicydata.ai" },
+  "plugins": [
+    {
+      "name": "meta",
+      "description": "Quality machinery: skill-authoring conventions, the review checklist, and the catch-up recovery flow. Install first.",
+      "version": "1.1.0",
+      "source": "./plugins/meta"
+    },
+    {
+      "name": "starter",
+      "description": "One working example skill demonstrating every convention in this repo.",
+      "version": "1.0.0",
+      "source": "./plugins/starter"
+    }
+  ]
+}
